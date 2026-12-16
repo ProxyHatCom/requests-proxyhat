@@ -13,7 +13,7 @@ Route Python [requests](https://github.com/psf/requests) through [ProxyHat](http
 
 ## Why
 
-Scraping or calling APIs from a datacenter IP gets you rate-limited, CAPTCHA-walled and blocked. `requests` already speaks proxies through its `proxies={"http": ..., "https": ...}` dict — this package fills that dict with ProxyHat's residential IPs (50M+ across 148+ countries) and wires it into a `Session` subclass, so `session.get(url)` just works through a residential IP. No fork, no boilerplate.
+Scraping or calling APIs from a datacenter IP gets you rate-limited, CAPTCHA-walled and blocked. `requests` already speaks proxies through its `proxies={"http": ..., "https": ...}` dict — this package fills that dict with ProxyHat's residential IPs (50M+ across 195+ countries) and wires it into a `Session` subclass, so `session.get(url)` just works through a residential IP. No fork, no boilerplate.
 
 ## Install
 
@@ -62,7 +62,7 @@ ProxyHatSession(
     protocol="http",   # or "socks5"
     country="us",      # ISO code or "any" (default)
     region="california",
-    city="new_york",
+    city="los_angeles",
     filter="high",     # AI IP-quality tier
     sticky="30m",      # session lifetime (default); sticky=False rotates every request
 )
@@ -86,7 +86,15 @@ The standalone `proxyhat_proxies(...)` dict is stateless, so it **rotates by def
 
 ## How it works
 
-`ProxyHatSession` resolves your gateway credentials (via the official [`proxyhat`](https://pypi.org/project/proxyhat/) SDK — an API key auto-picks an active sub-user, or pass `username`/`password`), then builds a proxy URL where the username carries ProxyHat's targeting grammar (`<user>-country-us-sid-<id>-ttl-30m`) and points at the gateway (`http://gate.proxyhat.com:8080`, or `socks5://…:1080`). Sticky mode sets that URL on `session.proxies` once, so every request reuses one pinned residential IP. Rotating mode overrides `Session.request()` to mint a fresh gateway session per call — so each request exits from a new IP, and `requests`' connection pool can't pin you to one, since the proxy URL itself changes.
+`ProxyHatSession` resolves your gateway credentials (via the official [`proxyhat`](https://pypi.org/project/proxyhat/) SDK — an API key auto-picks an active sub-user, or pass `username`/`password`), then builds a proxy URL where the username carries ProxyHat's targeting grammar (`<user>-country-us-sid-<id>-ttl-30m`) and points at the gateway (`http://gate.proxyhat.com:8080`, or `socks5h://…:1080`, so the gateway resolves hostnames). Sticky mode sets that URL on `session.proxies` once, so every request reuses one pinned residential IP. Rotating mode overrides `Session.request()` to mint a fresh gateway session per call — so each request exits from a new IP, and `requests`' connection pool can't pin you to one, since the proxy URL itself changes.
+
+## Parallel use
+
+A sticky `sid` pins one exit IP, and one `sid` saturates at roughly 4-5 parallel tunnels — past that the gateway starts refusing connections. Every `ProxyHatSession` mints its own `sid`, so use one session per worker thread instead of sharing one across a big thread pool (a `requests.Session` is not thread-safe anyway). For bulk scraping, `ProxyHatSession(sticky=False)` rotates per request.
+
+## Docs
+
+Full gateway reference (username grammar, ports, sticky vs rotating, city needs region): <https://docs.proxyhat.com/connecting>. Agent-oriented notes: [AGENTS.md](AGENTS.md).
 
 ## License
 
