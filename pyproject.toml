@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "requests-proxyhat"
-version = "0.1.2"
+version = "0.2.0"
 description = "requests Session for ProxyHat residential proxies — sticky sessions, rotation, geo-targeting, socks5."
 readme = "README.md"
 license = "MIT"

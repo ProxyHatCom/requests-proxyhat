@@ -9,4 +9,4 @@ __all__ = [
     "proxyhat_proxies",
     "resolve_credentials",
 ]
-__version__ = "0.1.2"
+__version__ = "0.2.0"
