@@ -68,7 +68,7 @@ class TestTargeting:
         session = make_session(country="de", region="berlin", city="berlin", filter="high", protocol="socks5")
         session.get("http://example.com")
         proxy = capture_proxies[0]
-        assert proxy.startswith("socks5://ph-1-country-de")
+        assert proxy.startswith("socks5h://ph-1-country-de")
         assert "-region-berlin" in proxy
         assert "-city-berlin" in proxy
         assert "-filter-high" in proxy

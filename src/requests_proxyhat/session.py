@@ -23,7 +23,7 @@ from typing import Any
 import requests
 from proxyhat import build_connection_url
 
-from requests_proxyhat._resolve import resolve_credentials
+from requests_proxyhat._resolve import require_region_for_city, resolve_credentials
 
 # Sensible default for a Session: pin one residential IP for its lifetime so
 # cookies, logins and fingerprint stay consistent across requests.
@@ -64,6 +64,7 @@ def proxyhat_proxies(
         password=password,
         sub_user=sub_user,
     )
+    require_region_for_city(region, city)
     url = build_connection_url(
         username=user,
         password=pw,
@@ -135,6 +136,7 @@ class ProxyHatSession(requests.Session):
         # Rotating: leave self.proxies empty; request() injects a fresh proxy per call.
 
     def _build_proxies(self, *, sticky: bool | str | None) -> dict[str, str]:
+        require_region_for_city(self._region, self._city)
         url = build_connection_url(
             username=self._username,
             password=self._password,
