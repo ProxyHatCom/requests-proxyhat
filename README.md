@@ -86,7 +86,7 @@ The standalone `proxyhat_proxies(...)` dict is stateless, so it **rotates by def
 
 ## How it works
 
-`ProxyHatSession` resolves your gateway credentials (via the official [`proxyhat`](https://pypi.org/project/proxyhat/) SDK — an API key auto-picks an active sub-user, or pass `username`/`password`), then builds a proxy URL where the username carries ProxyHat's targeting grammar (`<user>-country-us-sid-<id>-ttl-30m`) and points at the gateway (`http://gate.proxyhat.com:8080`, or `socks5://…:1080`). Sticky mode sets that URL on `session.proxies` once, so every request reuses one pinned residential IP. Rotating mode overrides `Session.request()` to mint a fresh gateway session per call — so each request exits from a new IP, and `requests`' connection pool can't pin you to one, since the proxy URL itself changes.
+`ProxyHatSession` resolves your gateway credentials (via the official [`proxyhat`](https://pypi.org/project/proxyhat/) SDK — an API key auto-picks an active sub-user, or pass `username`/`password`), then builds a proxy URL where the username carries ProxyHat's targeting grammar (`<user>-country-us-sid-<id>-ttl-30m`) and points at the gateway (`http://gate.proxyhat.com:8080`, or `socks5h://…:1080`, so the gateway resolves hostnames). Sticky mode sets that URL on `session.proxies` once, so every request reuses one pinned residential IP. Rotating mode overrides `Session.request()` to mint a fresh gateway session per call — so each request exits from a new IP, and `requests`' connection pool can't pin you to one, since the proxy URL itself changes.
 
 ## Parallel use
 
