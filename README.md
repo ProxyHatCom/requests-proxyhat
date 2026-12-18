@@ -13,7 +13,7 @@ Route Python [requests](https://github.com/psf/requests) through [ProxyHat](http
 
 ## Why
 
-Scraping or calling APIs from a datacenter IP gets you rate-limited, CAPTCHA-walled and blocked. `requests` already speaks proxies through its `proxies={"http": ..., "https": ...}` dict — this package fills that dict with ProxyHat's residential IPs (50M+ across 195+ countries) and wires it into a `Session` subclass, so `session.get(url)` just works through a residential IP. No fork, no boilerplate.
+Scraping or calling APIs from a datacenter IP gets you rate-limited, CAPTCHA-walled and blocked. `requests` already speaks proxies through its `proxies={"http": ..., "https": ...}` dict — this package fills that dict with ProxyHat's residential IPs (50M+ across 150+ countries) and wires it into a `Session` subclass, so `session.get(url)` just works through a residential IP. No fork, no boilerplate.
 
 ## Install
 
